@@ -1,5 +1,76 @@
 # Versions
 
+## 2.9.0
+- Un personnage par monde dans la salle du boss final : le Cataphile (Paris), la Gardienne des torii (Japon), le Scalde du Hekla (Islande) et le Joueur de balle (Mexique) rejoignent Khéops92.
+- Chacun agit tous les 5 tours, annoncé un tour avant, et touche les héros comme les monstres.
+- Règles modifiées : tous les joueurs doivent avoir au moins la 2.9.0.
+
+## 2.8.1
+- Deux nouvelles antennes à rallumer, le Pylône et le Relais solaire, avec une animation d'allumage.
+
+## 2.8.0
+- Musique d'ambiance : un thème par monde, plus tendu en combat et devant les boss.
+- Menu : la musique (coupée, discrète, plus forte) et les bruitages se règlent séparément.
+- Compatible en multijoueur depuis la 2.6.2.
+
+## 2.7.0
+- Les 40 créatures ont chacune leur voix, leur attaque et leur disparition.
+- Les boss crient à leur réveil, et leur grand coup a son propre son et son propre visuel.
+- Bestiaire : touche « Écouter » pour entendre une créature déjà rencontrée.
+- Compatible en multijoueur avec la 2.6.2.
+
+## 2.6.2
+- Multijoueur : seuls des jeux à la même version, ou à une version compatible, peuvent jouer ensemble. Sinon l'entrée est refusée et chacun voit qui doit mettre à jour.
+- Les versions 2.4.7 et antérieures ne peuvent pas jouer avec la 2.6.2.
+
+## 2.6.1
+- Nouvelle illustration animée à l'accueil : la balise, les six héros, les cinq mondes et leurs boss.
+
+## 2.6.0
+- Salle d'attente : un canal commun à tous les joueurs pour voir qui est là, rejoindre une partie ouverte ou inviter quelqu'un.
+- Le chef choisit si sa partie est annoncée dans la salle ou reste privée.
+- Un joueur qui quitte un salon libère sa place aussitôt chez le chef de partie.
+
+## 2.5.5
+- Le Mexique a son vrai décor : jungle et ruines mayas, jeu de balle, cenote turquoise, temple du serpent à plumes. Les cinq mondes sont maintenant redessinés.
+
+## 2.5.4
+- Salle du trône : tous les 5 tours, Khéops92 fait tomber la foudre sur 6 cases, annoncées un tour avant.
+- Cette version ne joue pas avec les précédentes.
+
+## 2.5.3
+- L'Égypte a son vrai décor : murs peints de hiéroglyphes, colonnes papyrus, plafond étoilé, salle d'or ensablée.
+- Le sable mouvant forme un entonnoir animé, facile à repérer.
+- Khéops92 siège dans la salle du trône.
+
+## 2.5.2
+- L'Islande a son vrai décor : orgues de basalte, grotte de glace, landes à geysers, chambre de magma.
+- Bouches volcaniques redessinées : fumée quand elles dorment, lave et cadre rouge quand elles brûlent.
+
+## 2.5.1
+- Kyoto a son vrai décor : allée de torii, jardin zen, pavillon aux cloisons de papier, sanctuaire de brume.
+- Les torii de passage brillent, pour ne pas les confondre avec le décor.
+
+## 2.5.0
+- Les Catacombes de Paris ont leur vrai décor : galeries de calcaire, murs d'ossements, piliers noirs et blancs.
+- Nouveaux noms des niveaux de Paris.
+
+## 2.4.9
+- Chaque héros a ses propres visuels d'attaque, de pouvoir et de défense.
+
+## 2.4.8
+- Chaque héros a ses propres sons d'attaque, de pouvoir et de défense.
+
+## 2.4.7
+- Quand un ordre se perd, les téléphones se le redemandent et le récupèrent seuls, sans utiliser plus de radio.
+- On voit si un joueur attendu réfléchit ou si son téléphone ne répond pas.
+- Un dernier appel est lancé avant de passer un joueur, et un joueur passé reprend sa place tout seul.
+
+## 2.4.6
+- Rejoindre une partie est beaucoup plus fiable, surtout par répéteurs ou quand on quitte puis revient.
+- Les relances du salon et des tours ne sont plus ignorées par les radios et les répéteurs.
+- L'écran de recherche indique où en est la demande et permet de la relancer.
+
 ## 2.4.5
 - Règles simplifiées.
 

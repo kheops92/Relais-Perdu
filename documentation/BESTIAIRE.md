@@ -17,9 +17,9 @@ _Valeurs de base, avant le réglage selon la difficulté, le nombre de joueurs e
 
 ### Catacombes de Paris (France)
 
-Niveaux : Les Ossuaires, Les Carrières, La Crypte noire, puis le repaire du boss, **Le Cœur muet**.
+Niveaux : Les Carrières, L'Ossuaire, La Crypte de la Passion, puis le repaire du boss, **L'Empire de la mort**.
 
-Terrain : Des pointes blessent ceux qui s'arrêtent dessus.
+Terrain : Des os brisés blessent ceux qui s'arrêtent dessus.
 
 | Créature | Rang | Vies | Dégâts | Particularité |
 |---|---|---|---|---|
@@ -99,6 +99,18 @@ Terrain : L'eau arrête tes pas.
 | Le Roi jaguar | Mini-boss | 11 | 4 | Bondit et balaie toute une ligne. |
 | La Prêtresse d'obsidienne | Mini-boss | 10 | 4 | Se téléporte et frappe à 2 et 3 cases autour d'elle. |
 | Le Serpent à plumes | **Boss final** | 21 | 5 | Frappe en diagonale, puis électrise l'eau. |
+
+## Les personnages des repaires
+
+Dans la salle de chaque boss final vit un personnage qui n'est dans aucun camp. Il agit tous les 5 tours, prévient un tour avant, et touche les héros comme les monstres.
+
+| Monde | Personnage | Pouvoir |
+|---|---|---|
+| Paris | **Le Cataphile** | Fumigène sur une zone de 3×3 cases : personne ne peut attaquer depuis la fumée. |
+| Égypte | **Khéops92** | La foudre frappe 6 cases au hasard : 3 dégâts. |
+| Japon | **La Gardienne des torii** | Une bourrasque pousse tout le monde de 2 cases, sauf le boss final. |
+| Islande | **Le Scalde du Hekla** | L'eau bouillante jaillit sur 3 cases : 3 dégâts. |
+| Mexique | **Le Joueur de balle** | Sa balle rebondit sur les murs : le premier touché perd 3 vies et recule d'une case, sauf les boss. |
 
 ## Les objets
 

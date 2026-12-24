@@ -10,15 +10,22 @@ Application Android créée par **Kheops92**.
 
 Le réseau s'est tu. Descendez à plusieurs dans les profondeurs, rallumez les balises et affrontez ce qui garde les relais.
 
-| Accueil | Choix du monde | Combat | Dans le noir |
+| Accueil | Salle d'attente | Choix du monde | Les antennes à rallumer |
 |---|---|---|---|
-| ![Accueil](documentation/captures/accueil.png) | ![Mondes](documentation/captures/mondes.png) | ![Combat](documentation/captures/combat.png) | ![Dans le noir](documentation/captures/noir.png) |
+| ![Accueil](documentation/captures/accueil.png) | ![Salle d'attente](documentation/captures/salle-attente.png) | ![Mondes](documentation/captures/mondes.png) | ![Antennes](documentation/captures/antennes.png) |
+
+| Boss du Mexique | Boss du Japon | Boss d'Égypte | Dans le noir |
+|---|---|---|---|
+| ![Boss du Mexique](documentation/captures/boss-mexique.png) | ![Boss du Japon](documentation/captures/boss-japon.png) | ![Boss d'Égypte](documentation/captures/boss-egypte.png) | ![Dans le noir](documentation/captures/noir.png) |
 
 ## Le jeu en bref
 
 - **5 mondes** : catacombes de Paris, Vallée des Rois, sanctuaire de Kyoto, volcan Hekla, cenotes du Yucatán. Chacun a 3 niveaux, 3 mini-boss et un boss final.
-- **40 créatures** différentes et **6 héros** : Garde, Rôdeuse, Mage, Soigneuse, Berserker, Voleur.
+- **Salle d'attente** : vois les joueurs à portée de radio, rejoins une partie ouverte ou invite quelqu'un.
+- **40 créatures**, chacune avec sa voix et ses attaques, et **6 héros** : Garde, Rôdeuse, Mage, Soigneuse, Berserker, Voleur.
 - **Tours simultanés** : tout le monde choisit son action en même temps, ce qui convient bien à la lenteur de la radio.
+- **Un personnage dans chaque repaire de boss** : foudre, fumée, bourrasque, eau bouillante ou balle qui rebondit, pour tout le monde sans distinction.
+- **Une musique par monde**, réglable à part des bruitages.
 - **Progression** : ton héros gagne des niveaux et garde des objets d'une partie à l'autre, sur ton téléphone.
 - **Objets rares** à durée limitée, niveaux plongés dans le noir.
 - **3 difficultés**, avec des monstres qui suivent le niveau moyen de l'équipe.
@@ -31,7 +38,7 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 - Un téléphone **Android 8.0 ou plus récent** par joueur.
 - Une radio LoRa par joueur, avec le firmware **MeshCore Companion Bluetooth**.
 - Des radios réglées sur **la même fréquence et les mêmes paramètres**, à portée les unes des autres ou reliées par des répéteurs.
-- Un emplacement de canal libre sur chaque radio.
+- Deux emplacements de canal libres sur chaque radio : un pour la partie, un pour la salle d'attente.
 
 ## Installer
 
@@ -39,13 +46,13 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 2. Ouvre-le sur ton téléphone et autorise l'installation si Android le demande.
 3. Au premier lancement, accepte l'accès au Bluetooth.
 
-**Tous les joueurs doivent avoir la même version.**
+**Les joueurs doivent avoir des versions compatibles.** Le plus simple est que tout le monde installe la dernière. Sinon, le jeu refuse l'entrée et indique qui doit se mettre à jour. La 2.9.0 ne joue pas avec les versions précédentes.
 
 ## Jouer à plusieurs
 
 1. Écris ton nom, choisis ton héros, puis relie ta radio avec **Choisir**.
-2. Un joueur touche **Créer une partie** et donne le code à 5 caractères aux autres.
-3. Les autres touchent **Rejoindre** et entrent ce code.
+2. **Avec des amis** : un joueur touche **Créer une partie** et donne le code à 5 caractères. Les autres touchent **Rejoindre** et entrent ce code.
+3. **Pour trouver des joueurs** : touche **Salle d'attente**. Rejoins une partie ouverte, ou ouvre la tienne et invite les joueurs présents. Ton nom, ton héros et ton niveau y sont visibles par tous ceux qui ont le jeu.
 4. Le chef de partie choisit le monde et la difficulté, puis touche **Commencer la descente**.
 
 Pour garder l'application MeshCore ouverte en même temps, connecte-la d'abord à la radio, puis choisis la même radio dans Relais Perdu. Ce mode partagé est encore expérimental.
@@ -53,7 +60,7 @@ Pour garder l'application MeshCore ouverte en même temps, connecte-la d'abord �
 ## Règles essentielles
 
 - Touche une case pour t'y rendre, un monstre pour l'attaquer, puis **Valider**. Le tour se joue quand tous les ordres sont arrivés.
-- Allumez les **deux balises** et battez le **mini-boss** pour ouvrir l'escalier.
+- Rallumez les **deux antennes** et battez le **mini-boss** pour ouvrir l'escalier.
 - Les **cases rouges** seront frappées au prochain tour : sors-en.
 - Un héros à terre peut être relevé par un allié voisin.
 - Dans le **noir**, les monstres éloignés sont invisibles.
@@ -74,7 +81,7 @@ Pour l'historique : [Versions](CHANGELOG.md).
 
 ## Limites connues
 
-- La synchronisation est testée surtout par simulation, avec jusqu'à 35 % de messages perdus. Les retours de parties sur de vraies radios sont les bienvenus.
+- Des parties à 2 et 3 joueurs ont été jouées sur de vraies radios avec la version 2.4.5. Les nouveautés depuis, dont la salle d'attente, ont été testées par simulation, avec des messages perdus. Tes retours sont les bienvenus.
 - Avec une très mauvaise liaison, le salon peut mettre plus d'une minute à se mettre à jour.
 - Une partie occupe du temps d'antenne : évite les canaux chargés et respecte la réglementation radio de ton pays.
 - Pas de version iPhone.

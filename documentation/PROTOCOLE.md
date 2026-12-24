@@ -14,7 +14,7 @@ Il n'y a pas de serveur. Le moteur du jeu est déterministe et n'utilise que des
 
 ## Paquets
 
-Premier octet : type dans les 4 bits bas, version du protocole (12) dans les 4 bits hauts. Les nombres sur plusieurs octets commencent par l'octet de poids faible.
+Premier octet : type dans les 4 bits bas, version des règles (14, modulo 16) dans les 4 bits hauts. Les nombres sur plusieurs octets commencent par l'octet de poids faible.
 
 | Type | Nom | Rôle |
 |---|---|---|
@@ -24,16 +24,18 @@ Premier octet : type dans les 4 bits bas, version du protocole (12) dans les 4 b
 | 4 | SNAPREQ | Demande de l'état complet |
 | 5 | SNAP | État complet, en morceaux de 80 octets au plus |
 | 6 | CHAT | Phrase rapide ou message court |
+| 7 | LEAVE | Un invité quitte le salon : sa place se libère |
+| 8 | NOPE | Le chef refuse un joueur dont la version est incompatible |
 
 ### HELLO
 
-`type · joueur (4) · classe · fiche (4) · longueur du nom · nom · version du salon`
+`type · joueur (4) · classe · fiche (4) · longueur du nom · nom · version du salon · version du jeu (2)`
 
 La fiche contient la classe, le niveau et les deux objets emportés. La version du salon vaut 0 tant que le joueur n'a rien reçu.
 
 ### LOBBY
 
-`type · partie · départ (0/1) · graine (4) · monde et difficulté · nombre de joueurs · joueurs… · version du salon`
+`type · partie · départ (0/1) · graine (4) · monde et difficulté · nombre de joueurs · joueurs… · version du salon · version du jeu (2)`
 
 Chaque joueur : `identifiant (4) · fiche (4) · longueur du nom · nom`.
 
@@ -51,8 +53,21 @@ Chaque paquet reprend **tous les ordres connus**, pas seulement ceux de l'expéd
 
 `type · partie · joueur · numéro du message · phrase rapide · texte`
 
+## Versions compatibles
+
+Deux jeux qui n'ont pas les mêmes règles ne calculeraient pas la même partie. Chaque version des règles a donc un numéro, présent dans tous les paquets. HELLO et LOBBY portent aussi la version du jeu, et gardent la même forme d'une version à l'autre : chaque joueur peut ainsi savoir qui doit se mettre à jour. Les mises à jour qui ne touchent ni aux règles ni aux paquets restent compatibles entre elles.
+
+## Salle d'attente
+
+- Elle utilise un second canal, « RelaisPerdu Salle », commun à tous les joueurs. L'application le crée en entrant et l'efface en sortant.
+- Chaque joueur y annonce son nom, son héros, son niveau, sa version et, s'il le veut, sa partie ouverte.
+- Pour ménager la radio : une annonce toutes les 4 minutes environ (2 minutes 30 pour une partie ouverte), plus espacée quand il y a du monde. Quand un joueur arrive, un seul des présents lui envoie la liste pour tous.
+- Une invitation est répétée jusqu'à 3 fois tant que le téléphone invité n'a pas confirmé sa réception.
+- L'application quitte la salle quand la partie commence, ou après 45 minutes sans activité.
+
 ## Pertes et désaccords
 
-- Un ordre sans réponse est renvoyé après environ 15, 25, 40, 60, 90 puis 120 secondes.
+- Les radios et répéteurs MeshCore ignorent un paquet identique à l'un des 160 derniers. Les paquets HELLO, LOBBY, TURN et SNAPREQ se terminent donc par un numéro qui change à chaque envoi.
+- Quand un ordre manque, un des joueurs en attente pose la question après environ 18 secondes : un TURN sans ordre, avec le bit 5 de l'octet « joueur » et la liste des ordres connus. Le joueur attendu répond qu'il réfléchit, ou renvoie son ordre. Sans réponse, les demandes suivantes contiennent tous les ordres connus, puis s'espacent jusqu'à 2 minutes.
 - Si deux empreintes diffèrent, tous les téléphones appliquent le même classement pour choisir la bonne version. Celui qui est en retard demande un SNAP.
 - Un joueur absent peut être passé, puis revenir en cours de partie.
