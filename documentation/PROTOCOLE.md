@@ -11,6 +11,7 @@ Il n'y a pas de serveur. Le moteur du jeu est déterministe et n'utilise que des
 - **Clé du canal** : les 16 premiers octets de `SHA-256("relais-perdu/" + CODE)`, où `CODE` est le code de partie à 5 caractères. Toute personne qui connaît le code peut lire la partie : ce n'est pas un moyen d'échanger des secrets.
 - **Format binaire** : datagrammes de canal, type `0xFF52`. Ce numéro fait partie de la plage que MeshCore réserve aux essais. Un numéro définitif reste à demander.
 - **Format texte** : si un firmware ne connaît pas les datagrammes, le même paquet part en message texte, sous la forme `RP1:` suivi du paquet en base64.
+- **Région** : les paquets partent avec la région par défaut de la radio (`CMD_GET_DEFAULT_FLOOD_SCOPE`). Le jeu ne l'écrit (`CMD_SET_DEFAULT_FLOOD_SCOPE`) qu'à la demande du joueur, puis la relit pour vérifier.
 
 ## Paquets
 
@@ -60,8 +61,8 @@ Deux jeux qui n'ont pas les mêmes règles ne calculeraient pas la même partie.
 ## Salle d'attente
 
 - Elle utilise un second canal, « RelaisPerdu Salle », commun à tous les joueurs. L'application le crée en entrant et l'efface en sortant.
-- Chaque joueur y annonce son nom, son héros, son niveau, sa version et, s'il le veut, sa partie ouverte.
-- Pour ménager la radio : une annonce toutes les 4 minutes environ (2 minutes 30 pour une partie ouverte), plus espacée quand il y a du monde. Quand un joueur arrive, un seul des présents lui envoie la liste pour tous.
+- Chaque joueur y annonce son nom, son héros, son niveau, sa version, sa région radio et, s'il le veut, sa partie ouverte. La région est ajoutée en fin de paquet, sur 14 octets au plus : la 2.9.0 l'ignore.
+- Pour ménager la radio : une annonce toutes les 4 minutes environ (2 minutes 30 pour une partie ouverte), plus espacée quand il y a du monde. Quand un joueur arrive, un seul des présents lui envoie la liste pour tous. Elle indique le nombre de joueurs : s'il en manque, le nouveau venu la redemande, 4 fois au plus.
 - Une invitation est répétée jusqu'à 3 fois tant que le téléphone invité n'a pas confirmé sa réception.
 - L'application quitte la salle quand la partie commence, ou après 45 minutes sans activité.
 

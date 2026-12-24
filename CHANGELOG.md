@@ -1,5 +1,13 @@
 # Versions
 
+## 2.9.1
+- Région radio : le jeu affiche celle de ta radio et ne la change jamais tout seul. S'il n'y en a aucune, il prévient et propose de la choisir dans une liste (régions françaises, ou un autre code) pour l'enregistrer dans la radio.
+- Un bouton permet de remplacer la région, après confirmation, puis de remettre l'ancienne.
+- Salle d'attente : la région des joueurs est affichée, avec un avertissement si elle risque d'empêcher la partie. Deux régions l'une dans l'autre (#fr et #fr-idf) ont un message à part.
+- Salle d'attente : quand la liste des joueurs arrive incomplète, le jeu le remarque et la redemande.
+- Avec un firmware ancien, une longue liste de joueurs ne peut plus arriver coupée.
+- Compatible en multijoueur avec la 2.9.0.
+
 ## 2.9.0
 - Un personnage par monde dans la salle du boss final : le Cataphile (Paris), la Gardienne des torii (Japon), le Scalde du Hekla (Islande) et le Joueur de balle (Mexique) rejoignent Khéops92.
 - Chacun agit tous les 5 tours, annoncé un tour avant, et touche les héros comme les monstres.

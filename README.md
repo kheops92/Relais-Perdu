@@ -21,7 +21,7 @@ Le réseau s'est tu. Descendez à plusieurs dans les profondeurs, rallumez les b
 ## Le jeu en bref
 
 - **5 mondes** : catacombes de Paris, Vallée des Rois, sanctuaire de Kyoto, volcan Hekla, cenotes du Yucatán. Chacun a 3 niveaux, 3 mini-boss et un boss final.
-- **Salle d'attente** : vois les joueurs à portée de radio, rejoins une partie ouverte ou invite quelqu'un.
+- **Salle d'attente** : vois les joueurs à portée de radio et leur région, rejoins une partie ouverte ou invite quelqu'un.
 - **40 créatures**, chacune avec sa voix et ses attaques, et **6 héros** : Garde, Rôdeuse, Mage, Soigneuse, Berserker, Voleur.
 - **Tours simultanés** : tout le monde choisit son action en même temps, ce qui convient bien à la lenteur de la radio.
 - **Un personnage dans chaque repaire de boss** : foudre, fumée, bourrasque, eau bouillante ou balle qui rebondit, pour tout le monde sans distinction.
@@ -38,6 +38,7 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 - Un téléphone **Android 8.0 ou plus récent** par joueur.
 - Une radio LoRa par joueur, avec le firmware **MeshCore Companion Bluetooth**.
 - Des radios réglées sur **la même fréquence et les mêmes paramètres**, à portée les unes des autres ou reliées par des répéteurs.
+- De préférence une **région** réglée sur chaque radio, par exemple `#fr-idf` : voir [Régions radio](#régions-radio).
 - Deux emplacements de canal libres sur chaque radio : un pour la partie, un pour la salle d'attente.
 
 ## Installer
@@ -46,7 +47,7 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 2. Ouvre-le sur ton téléphone et autorise l'installation si Android le demande.
 3. Au premier lancement, accepte l'accès au Bluetooth.
 
-**Les joueurs doivent avoir des versions compatibles.** Le plus simple est que tout le monde installe la dernière. Sinon, le jeu refuse l'entrée et indique qui doit se mettre à jour. La 2.9.0 ne joue pas avec les versions précédentes.
+**Les joueurs doivent avoir des versions compatibles.** Le plus simple est que tout le monde installe la dernière. Sinon, le jeu refuse l'entrée et indique qui doit se mettre à jour. La 2.9.0 et la 2.9.1 jouent ensemble, mais pas avec les versions précédentes.
 
 ## Jouer à plusieurs
 
@@ -56,6 +57,29 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 4. Le chef de partie choisit le monde et la difficulté, puis touche **Commencer la descente**.
 
 Pour garder l'application MeshCore ouverte en même temps, connecte-la d'abord à la radio, puis choisis la même radio dans Relais Perdu. Ce mode partagé est encore expérimental.
+
+## Régions radio
+
+Sur MeshCore, la région limite jusqu'où les répéteurs relaient un message. Un répéteur ne relaie que les régions qu'il connaît.
+
+- Le jeu utilise la région de ta radio. Il ne la change jamais tout seul.
+- Si ta radio n'en a pas, il te prévient et te propose de la choisir dans une liste. Elle est alors enregistrée dans ta radio et sert aussi à tes autres messages MeshCore.
+- Pour jouer à travers des répéteurs, prenez tous la même région. Deux radios qui s'entendent directement peuvent jouer ensemble, quelles que soient leurs régions.
+- La radio d'un joueur n'a qu'une seule région par défaut. Les répéteurs peuvent en avoir plusieurs.
+
+| Région | Code | Région | Code |
+|---|---|---|---|
+| Auvergne-Rhône-Alpes | `#fr-ara` | Île-de-France | `#fr-idf` |
+| Bourgogne-Franche-Comté | `#fr-bfc` | Normandie | `#fr-nor` |
+| Bretagne | `#fr-bre` | Nouvelle-Aquitaine | `#fr-naq` |
+| Centre-Val de Loire | `#fr-cvl` | Occitanie | `#fr-occ` |
+| Corse | `#fr-20r` ou `#fr-cor` | Pays de la Loire | `#fr-pdl` |
+| Grand Est | `#fr-ges` | Provence-Alpes-Côte d'Azur | `#fr-pac` |
+| Hauts-de-France | `#fr-hdf` | Outre-mer | `#fr-971` à `#fr-974`, `#fr-976` |
+
+Ces codes sont ceux en usage dans la communauté. Demande autour de toi lequel connaissent tes répéteurs.
+
+[Voir le schéma complet](documentation/captures/regions.png)
 
 ## Règles essentielles
 
@@ -81,7 +105,7 @@ Pour l'historique : [Versions](CHANGELOG.md).
 
 ## Limites connues
 
-- Des parties à 2 et 3 joueurs ont été jouées sur de vraies radios avec la version 2.4.5. Les nouveautés depuis, dont la salle d'attente, ont été testées par simulation, avec des messages perdus. Tes retours sont les bienvenus.
+- Des parties à 2 et 3 joueurs ont été jouées sur de vraies radios avec la version 2.4.5. Les nouveautés depuis, dont la salle d'attente et les régions, ont été testées par simulation, avec des messages perdus. Tes retours sont les bienvenus.
 - Avec une très mauvaise liaison, le salon peut mettre plus d'une minute à se mettre à jour.
 - Une partie occupe du temps d'antenne : évite les canaux chargés et respecte la réglementation radio de ton pays.
 - Pas de version iPhone.
