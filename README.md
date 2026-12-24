@@ -114,10 +114,25 @@ Pour l'historique : [Versions](CHANGELOG.md).
 
 Ouvre une [issue](../../issues) avec la version du jeu (en bas des **Règles**), le modèle de radio, la version du firmware et, si possible, une capture de chaque téléphone.
 
+## Rejoindre la communauté
+
+**Discord** : pour trouver des joueurs, poser tes questions et donner ton avis, viens sur [le Discord](https://discord.gg/RnMPcEEAf).
+
+### L'association PanaMesh
+
+[PanaMesh](https://panamesh.fr/) est une association loi 1901 qui fait connaître et développe les réseaux radio maillés en Île-de-France : des communications libres et décentralisées, ouvertes aux curieux comme aux passionnés.
+
+**Pour adhérer :**
+
+1. Va sur la page [Adhérer à PanaMesh](https://panamesh.fr/association.html#adherer), ou directement sur [le formulaire HelloAsso](https://www.helloasso.com/associations/panamesh/adhesions/adhesion-2027).
+2. Remplis le formulaire et règle la cotisation en ligne : 10 € par an.
+
+L'adhésion donne accès aux ateliers, au matériel de prêt et au vote en assemblée générale. Elle n'est pas nécessaire pour jouer : Relais Perdu est gratuit.
+
 ## Crédits
 
 - Création : **Kheops92**
-- Merci à l'association **PanaMesh**
+- Merci à l'association [**PanaMesh**](https://panamesh.fr/)
 - Polices [Alegreya Sans](licences/AlegreyaSans-OFL.txt) et [Grenze Gotisch](licences/GrenzeGotisch-OFL.txt), sous licence SIL Open Font 1.1.
 
 Relais Perdu est un projet indépendant, sans lien officiel avec MeshCore.
