@@ -1,5 +1,39 @@
 # Versions
 
+## 3.0.0
+**La Guerre des Relais Perdus**
+- Un nouveau mode dans la même application : deux camps, les Silencers et les Mesh Guardians, se disputent 16 zones dans une guerre permanente par radio. Le premier camp à en tenir 15 gagne.
+- Tout le monde peut entrer. Le serveur de la guerre place chaque joueur dans le camp le moins nombreux.
+- Combats à 4 contre 4 dans 18 lieux du monde, ordres secrets joués en même temps, 6 classes et 10 niveaux propres à la guerre.
+- 19 musiques, avec une couche plus tendue quand un ennemi est en vue. L'application passe de 0,3 à 25 Mo, presque uniquement pour elles.
+- Même écran fermé, le téléphone prévient quand un combat t'attend.
+- Entraînement et balade possibles sans radio.
+
+**Radio**
+- Les messages de la guerre gardent le même chemin de répéteurs tant qu'il marche, avec un chemin de secours. Après plusieurs échecs, ils repassent partout.
+- Le serveur confirme les ordres, et un allié renvoie automatiquement le tour que l'autre a raté.
+- La radio se relie à nouveau toute seule après un échec de connexion.
+
+**Signaler un problème**
+- L'application tient un carnet de bord. Un bouton en prépare une copie à envoyer. Rien ne part tout seul ; ni clés, ni messages, ni position dedans.
+
+**Compatibilité** : dans le donjon, tout le monde doit quitter la 2.9. La 3.0.0 regroupe aussi les nouveautés de la 2.10.0 et de la 2.11.0, qui n'avaient pas été publiées.
+
+## 2.11.0
+- Chemins radio : pendant la partie, le jeu apprend par quels relais passent les autres joueurs, puis n'emploie plus que ceux-là au lieu de solliciter tout le secteur. Sans réponse, il revient à la diffusion.
+- Simulation (12 à 60 relais) : 64 à 81 % de temps d'antenne en moins à 2 joueurs, 51 à 79 % à 3, 26 à 76 % à 4. À confirmer sur de vraies radios.
+- Le menu de la partie montre le chemin employé vers chaque joueur.
+- Compatible avec la 2.10.0. Le gain est complet quand tout le monde a la 2.11.0.
+
+## 2.10.0
+- Atelier de niveaux : dessine ton propre niveau au doigt (murs, portes, antennes, coffres, pièges, monstres), dans les 5 mondes, éclairé ou dans le noir.
+- Le jeu vérifie que le niveau est jouable et montre ce qu'il faut corriger.
+- Un niveau réussi peut être envoyé à un autre joueur par radio, ou partagé avec un code à copier.
+- À plusieurs : dans le salon, choisis un niveau créé, il est envoyé à toute l'équipe.
+- Ces niveaux ne rapportent ni expérience ni objets, et la réserve de chacun reste intacte.
+- La soigneuse automatique soigne aussi les petites blessures quand tout est calme, dans toutes les parties. En combat, elle garde son pouvoir pour les blessures de 4 vies ou plus.
+- Tout le monde doit avoir la 2.10.0 : elle ne joue pas avec les versions précédentes.
+
 ## 2.9.1
 - Région radio : le jeu affiche celle de ta radio et ne la change jamais tout seul. S'il n'y en a aucune, il prévient et propose de la choisir dans une liste (régions françaises, ou un autre code) pour l'enregistrer dans la radio.
 - Un bouton permet de remplacer la région, après confirmation, puis de remettre l'ancienne.

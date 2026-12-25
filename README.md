@@ -2,11 +2,39 @@
 
 # Relais Perdu
 
-**Un jeu de donjon coopératif pour 2 à 4 joueurs, qui se joue par radio sur le réseau [MeshCore](https://github.com/meshcore-dev/MeshCore). Sans internet, sans serveur, sans carte SIM.**
+**Un jeu Android qui se joue par radio, sur le réseau [MeshCore](https://github.com/meshcore-dev/MeshCore). Sans internet, sans carte SIM.**
+
+- **Le donjon** : une descente coopérative de 2 à 4 joueurs.
+- **La Guerre des Relais Perdus** : deux camps, une carte du monde, une guerre permanente. *Nouveau dans la 3.0*
 
 Application Android créée par **Kheops92**.
 
-> 🇬🇧 *Relais Perdu ("Lost Relay") is a co-op, turn-based dungeon crawler for 2 to 4 players that runs entirely over MeshCore LoRa radios: no internet, no server. The game and its documentation are in French.*
+> 🇬🇧 *Relais Perdu ("Lost Relay") is an Android game played entirely over MeshCore LoRa radios, with no internet: a co-op, turn-based dungeon crawler for 2 to 4 players and, since 3.0, a persistent war between two teams. The game and its documentation are in French.*
+
+## La Guerre des Relais Perdus
+
+Les **Silencers** éteignent les relais du monde entier. Les **Mesh Guardians** les rallument. La guerre continue jour et nuit, même quand ton téléphone est dans ta poche.
+
+| La carte de ton camp | Combat à Tokyo | Combat à Shirakawa | Combat à Rio |
+|---|---|---|---|
+| ![Carte de la guerre](documentation/captures/guerre-carte.png) | ![Combat à Tokyo](documentation/captures/guerre-tokyo.png) | ![Combat à Shirakawa](documentation/captures/guerre-shirakawa.png) | ![Combat à Rio](documentation/captures/guerre-rio.png) |
+
+- **16 zones à prendre.** Le premier camp qui en tient 15 gagne la guerre, puis une nouvelle commence.
+- **Combats à 4 contre 4** : 2 joueurs au plus par camp, complétés par des bots.
+- **Ordres secrets** : tout le monde joue en même temps, et tu ne vois que ce que ton camp voit.
+- **Deux objectifs à tenir 20 tours**, l'énergie et le relais : éteints pour les Silencers, allumés pour les Mesh Guardians.
+- **18 lieux** inspirés de vrais endroits, avec leur météo, leur heure et leur musique.
+- **6 classes et 10 niveaux**, à part de ton héros du donjon.
+- **Notifications** : ton téléphone te prévient quand un combat t'attend.
+- **Entraînement et balade** sans radio, pour essayer tout de suite.
+
+| 6 capitales | 6 villages | 6 forêts |
+|---|---|---|
+| ![Capitales](documentation/captures/lieux-capitales.png) | ![Villages](documentation/captures/lieux-villages.png) | ![Forêts](documentation/captures/lieux-forets.png) |
+
+Les règles complètes sont dans [La Guerre des Relais Perdus](documentation/GUERRE.md).
+
+## Le donjon
 
 Le réseau s'est tu. Descendez à plusieurs dans les profondeurs, rallumez les balises et affrontez ce qui garde les relais.
 
@@ -18,7 +46,7 @@ Le réseau s'est tu. Descendez à plusieurs dans les profondeurs, rallumez les b
 |---|---|---|---|
 | ![Boss du Mexique](documentation/captures/boss-mexique.png) | ![Boss du Japon](documentation/captures/boss-japon.png) | ![Boss d'Égypte](documentation/captures/boss-egypte.png) | ![Dans le noir](documentation/captures/noir.png) |
 
-## Le jeu en bref
+### Le donjon en bref
 
 - **5 mondes** : catacombes de Paris, Vallée des Rois, sanctuaire de Kyoto, volcan Hekla, cenotes du Yucatán. Chacun a 3 niveaux, 3 mini-boss et un boss final.
 - **Salle d'attente** : vois les joueurs à portée de radio et leur région, rejoins une partie ouverte ou invite quelqu'un.
@@ -29,7 +57,12 @@ Le réseau s'est tu. Descendez à plusieurs dans les profondeurs, rallumez les b
 - **Progression** : ton héros gagne des niveaux et garde des objets d'une partie à l'autre, sur ton téléphone.
 - **Objets rares** à durée limitée, niveaux plongés dans le noir.
 - **3 difficultés**, avec des monstres qui suivent le niveau moyen de l'équipe.
+- **Atelier de niveaux** : dessine ton propre niveau au doigt, puis envoie-le à un autre joueur par radio ou avec un code.
 - **Compagnons automatiques** pour compléter une équipe, et **mode solo** sans radio.
+
+| Atelier de niveaux | Signaler un problème |
+|---|---|
+| ![Atelier de niveaux](documentation/captures/atelier.png) | ![Signaler un problème](documentation/captures/rapport.png) |
 
 La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.md).
 
@@ -39,7 +72,9 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 - Une radio LoRa par joueur, avec le firmware **MeshCore Companion Bluetooth**.
 - Des radios réglées sur **la même fréquence et les mêmes paramètres**, à portée les unes des autres ou reliées par des répéteurs.
 - De préférence une **région** réglée sur chaque radio, par exemple `#fr-idf` : voir [Régions radio](#régions-radio).
-- Deux emplacements de canal libres sur chaque radio : un pour la partie, un pour la salle d'attente.
+- Trois emplacements de canal libres sur chaque radio : la partie, la salle d'attente et la guerre.
+- Pour la guerre, un firmware MeshCore récent, qui sait envoyer des données sur un canal. Le jeu te prévient si le tien est trop ancien.
+- Environ **25 Mo** de place : voir [Pourquoi 25 Mo ?](#pourquoi-25-mo-)
 
 ## Installer
 
@@ -47,14 +82,26 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 2. Ouvre-le sur ton téléphone et autorise l'installation si Android le demande.
 3. Au premier lancement, accepte l'accès au Bluetooth.
 
-**Les joueurs doivent avoir des versions compatibles.** Le plus simple est que tout le monde installe la dernière. Sinon, le jeu refuse l'entrée et indique qui doit se mettre à jour. La 2.9.0 et la 2.9.1 jouent ensemble, mais pas avec les versions précédentes.
+**Les joueurs doivent avoir des versions compatibles.** Le plus simple est que tout le monde installe la dernière. Sinon, le jeu refuse l'entrée et indique qui doit se mettre à jour. Dans le donjon, la 3.0.0 ne joue pas avec la 2.9 ni avec les versions précédentes : **tout le monde doit mettre à jour**. Tes héros, tes objets et ta progression sont conservés.
 
-## Jouer à plusieurs
+## Entrer dans la guerre
+
+1. Écris ton nom et relie ta radio avec **Choisir**.
+2. Touche **La Guerre des Relais Perdus**, puis **Rejoindre la guerre**. Le serveur te place dans le camp le moins nombreux. Selon la radio, la réponse arrive en quelques secondes ou en une minute.
+3. Touche une zone voisine des tiennes pour l'attaquer.
+
+La guerre a besoin d'un arbitre : un serveur relié au réseau MeshCore, tenu par Kheops92. Il faut donc que ta radio puisse l'atteindre, directement ou par des répéteurs. S'il ne répond pas, tu peux toujours t'entraîner, te balader et jouer au donjon.
+
+**Ce que le serveur reçoit de toi** : ton nom de joueur, le nom, l'identifiant public, le modèle, la version, la batterie et la puissance de ta radio, puis tes ordres. Jamais ta position ni tes messages.
+
+## Jouer au donjon à plusieurs
 
 1. Écris ton nom, choisis ton héros, puis relie ta radio avec **Choisir**.
 2. **Avec des amis** : un joueur touche **Créer une partie** et donne le code à 5 caractères. Les autres touchent **Rejoindre** et entrent ce code.
 3. **Pour trouver des joueurs** : touche **Salle d'attente**. Rejoins une partie ouverte, ou ouvre la tienne et invite les joueurs présents. Ton nom, ton héros et ton niveau y sont visibles par tous ceux qui ont le jeu.
 4. Le chef de partie choisit le monde et la difficulté, puis touche **Commencer la descente**.
+
+## Avec l'application MeshCore
 
 Pour garder l'application MeshCore ouverte en même temps, connecte-la d'abord à la radio, puis choisis la même radio dans Relais Perdu. Ce mode partagé est encore expérimental.
 
@@ -81,7 +128,7 @@ Ces codes sont ceux en usage dans la communauté. Demande autour de toi lequel c
 
 [Voir le schéma complet](documentation/captures/regions.png)
 
-## Règles essentielles
+## Règles essentielles du donjon
 
 - Touche une case pour t'y rendre, un monstre pour l'attaquer, puis **Valider**. Le tour se joue quand tous les ordres sont arrivés.
 - Rallumez les **deux antennes** et battez le **mini-boss** pour ouvrir l'escalier.
@@ -93,26 +140,55 @@ Les règles complètes sont dans l'application, bouton **Règles**.
 
 ## Essayer sans radio
 
-Touche **Jouer seul** : des compagnons automatiques complètent l'équipe.
+- **Donjon** : touche **Jouer seul**, des compagnons automatiques complètent l'équipe.
+- **Guerre** : touche **S'entraîner** pour un combat contre des bots, ou **Se balader** pour visiter les 18 lieux.
 
 ## Comment ça marche
 
-Chaque téléphone calcule la même partie de son côté. Seuls les **ordres des joueurs** passent par la radio, soit environ 11 à 40 octets par message pendant le jeu. Une empreinte de la partie est jointe à chaque tour : si un téléphone se décale, les autres lui renvoient l'état complet.
+**Le donjon n'a pas de serveur.** Chaque téléphone calcule la même partie de son côté. Seuls les **ordres des joueurs** passent par la radio, soit environ 11 à 40 octets par message pendant le jeu. Une empreinte de la partie est jointe à chaque tour : si un téléphone se décale, les autres lui renvoient l'état complet.
 
-Les messages passent par un canal MeshCore privé, dont la clé est tirée du code de partie. Tous les détails sont dans [Le protocole radio](documentation/PROTOCOLE.md).
+**La guerre a un serveur**, qui sert d'arbitre. Il calcule les combats et n'envoie à chaque camp que ce que ses héros peuvent voir. Un ordre tient dans 13 octets chiffrés.
 
-Pour l'historique : [Versions](CHANGELOG.md).
+**Les chemins radio** ménagent le réseau. D'habitude, ce type de message est répété par tous les répéteurs qui l'entendent. Le jeu écoute par où passent les messages, choisit un bon chemin et n'emploie plus que ces répéteurs-là. Si un message se perd, il essaie un chemin de secours, puis repasse partout. En simulation sur 66 répéteurs de la région parisienne, un combat à 2 contre 2 demande **68 % de temps de radio en moins** par tour.
+
+Tous les détails sont dans [Le protocole radio](documentation/PROTOCOLE.md). Pour l'historique : [Versions](CHANGELOG.md).
+
+## Pourquoi 25 Mo ?
+
+La 2.9.1 pesait 0,3 Mo. La 3.0.0 en pèse 25. Presque tout vient de la musique de la guerre :
+
+| Contenu | Taille |
+|---|---|
+| **Musiques de la guerre** | **24,6 Mo** |
+| Le donjon entier : 5 mondes, 40 créatures, musiques, bruitages, atelier | 0,3 Mo |
+| La guerre sans ses musiques : carte, 18 lieux, héros, robots, ambiances | 0,2 Mo |
+
+- **Dans le donjon**, les musiques et les bruitages sont fabriqués par ton téléphone pendant que tu joues. Il n'y a aucun fichier son.
+- **Dans la guerre**, chaque lieu et la carte ont une vraie musique enregistrée : 19 en tout, soit 25 minutes. Chacune existe en deux couches, le thème et une couche plus tendue qui s'ajoute quand un ennemi est en vue. Cela fait 50 minutes de son.
+- **Les images** ne prennent presque rien, car les décors et les personnages sont dessinés par le jeu, pixel par pixel.
+- **Pourquoi ne pas compresser davantage ?** Une version environ 40 % plus légère a été essayée. Les musiques sont finalement restées dans leur qualité d'origine.
+- **Pourquoi ne pas les télécharger plus tard ?** Parce que le jeu doit marcher sans internet, partout, dès l'installation.
+
+Ces 25 Mo restent sur ton téléphone : **ils ne passent jamais par la radio**.
 
 ## Limites connues
 
-- Des parties à 2 et 3 joueurs ont été jouées sur de vraies radios avec la version 2.4.5. Les nouveautés depuis, dont la salle d'attente et les régions, ont été testées par simulation, avec des messages perdus. Tes retours sont les bienvenus.
+- **La guerre est toute neuve.** Elle a été testée avec des radios simulées, des messages perdus et des coupures. Les essais sur de vraies radios commencent : attends-toi à des ajustements.
+- **Un combat de la guerre sollicite le réseau** : plusieurs centaines de messages par heure en simulation, malgré les chemins radio. Elle démarre donc avec peu de joueurs à la fois.
+- Des parties de donjon à 2 et 3 joueurs ont été jouées sur de vraies radios avec la version 2.4.5. Les nouveautés depuis, dont l'atelier de niveaux et les chemins radio, ont surtout été testées par simulation. Tes retours sont les bienvenus.
 - Avec une très mauvaise liaison, le salon peut mettre plus d'une minute à se mettre à jour.
 - Une partie occupe du temps d'antenne : évite les canaux chargés et respecte la réglementation radio de ton pays.
 - Pas de version iPhone.
 
 ## Signaler un problème
 
-Ouvre une [issue](../../issues) avec la version du jeu (en bas des **Règles**), le modèle de radio, la version du firmware et, si possible, une capture de chaque téléphone.
+L'application tient un carnet de bord. Touche **Signaler un problème**, à l'accueil, dans le menu de la partie ou dans la guerre (icône du son). Écris ce qui s'est passé, puis envoie le fichier à Kheops92 sur [le Discord](https://discord.gg/RnMPcEEAf).
+
+- **Dedans** : la version, le modèle de téléphone, ta radio et ses réglages, les messages du jeu envoyés et reçus, les tours joués, les erreurs, et les noms des joueurs de ta partie, sur trois jours au plus.
+- **Jamais dedans** : tes clés, tes messages, ta position.
+- Rien ne part sans toi, et tu peux lire le contenu avant de l'envoyer.
+
+Tu peux aussi ouvrir une [issue](../../issues). Elle est publique : n'y joins pas le rapport si tu ne veux pas montrer les noms des joueurs.
 
 ## Rejoindre la communauté
 
@@ -133,6 +209,8 @@ L'adhésion donne accès aux ateliers, au matériel de prêt et au vote en assem
 
 - Création : **Kheops92**
 - Merci à l'association [**PanaMesh**](https://panamesh.fr/)
+- Musiques de la guerre : airs traditionnels ou du domaine public (Grieg, Satie, Joplin…), d'après des partitions CC0 du [projet Mutopia](https://www.mutopiaproject.org/) ou réécrits pour le jeu, et compositions originales. Sons d'instruments : [MuseScore General](licences/MuseScore_General-MIT.txt), licence MIT.
+- Chiffrement : [TweetNaCl.js](https://tweetnacl.js.org/), domaine public.
 - Polices [Alegreya Sans](licences/AlegreyaSans-OFL.txt) et [Grenze Gotisch](licences/GrenzeGotisch-OFL.txt), sous licence SIL Open Font 1.1.
 
 Relais Perdu est un projet indépendant, sans lien officiel avec MeshCore.

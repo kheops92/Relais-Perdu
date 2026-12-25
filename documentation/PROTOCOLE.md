@@ -1,8 +1,10 @@
 # Le protocole radio
 
+Cette page décrit surtout le **donjon**. La guerre a sa propre partie, [à la fin](#la-guerre-des-relais-perdus).
+
 ## Principe
 
-Il n'y a pas de serveur. Le moteur du jeu est déterministe et n'utilise que des entiers : avec le même départ et les mêmes ordres, tous les téléphones obtiennent la même partie. On n'échange donc que les ordres.
+Le donjon n'a pas de serveur. Le moteur du jeu est déterministe et n'utilise que des entiers : avec le même départ et les mêmes ordres, tous les téléphones obtiennent la même partie. On n'échange donc que les ordres.
 
 ## Liaison
 
@@ -15,7 +17,7 @@ Il n'y a pas de serveur. Le moteur du jeu est déterministe et n'utilise que des
 
 ## Paquets
 
-Premier octet : type dans les 4 bits bas, version des règles (14, modulo 16) dans les 4 bits hauts. Les nombres sur plusieurs octets commencent par l'octet de poids faible.
+Premier octet : type dans les 4 bits bas, version des règles (15, modulo 16) dans les 4 bits hauts. Les nombres sur plusieurs octets commencent par l'octet de poids faible.
 
 | Type | Nom | Rôle |
 |---|---|---|
@@ -27,6 +29,7 @@ Premier octet : type dans les 4 bits bas, version des règles (14, modulo 16) da
 | 6 | CHAT | Phrase rapide ou message court |
 | 7 | LEAVE | Un invité quitte le salon : sa place se libère |
 | 8 | NOPE | Le chef refuse un joueur dont la version est incompatible |
+| 9 | NIV | Un niveau créé, en morceaux de 84 octets au plus |
 
 ### HELLO
 
@@ -72,3 +75,26 @@ Deux jeux qui n'ont pas les mêmes règles ne calculeraient pas la même partie.
 - Quand un ordre manque, un des joueurs en attente pose la question après environ 18 secondes : un TURN sans ordre, avec le bit 5 de l'octet « joueur » et la liste des ordres connus. Le joueur attendu répond qu'il réfléchit, ou renvoie son ordre. Sans réponse, les demandes suivantes contiennent tous les ordres connus, puis s'espacent jusqu'à 2 minutes.
 - Si deux empreintes diffèrent, tous les téléphones appliquent le même classement pour choisir la bonne version. Celui qui est en retard demande un SNAP.
 - Un joueur absent peut être passé, puis revenir en cours de partie.
+
+## Chemins
+
+- Une diffusion est répétée par tous les répéteurs du secteur. En écoutant les copies de ses propres messages et de ceux des autres (trames `0x88` de la radio), le jeu apprend par quels répéteurs on se joint.
+- Un message qui peut suivre un chemin connu part avec la liste de ses répéteurs, si cela coûte moins cher qu'une diffusion. Sinon, il est diffusé.
+- **Donjon** : sans réponse, on essaie un autre chemin, puis on diffuse.
+- **Guerre** : le chemin habituel ne change pas tant qu'il marche. Un message perdu repart par un chemin qui évite les mêmes répéteurs. Au troisième échec de suite, il est diffusé, et trois échecs de suite du chemin habituel le font changer.
+
+| Moyenne de 40 combats simulés, 66 répéteurs | Diffusion | Chemins |
+|---|---|---|
+| Émissions par message | 48 | 11 |
+| Temps de radio par tour, tous répéteurs confondus | 219 s | 71 s |
+| Émission du répéteur le plus chargé | 6,9 % | 4,6 % |
+
+## La Guerre des Relais Perdus
+
+- **Canal** : « Guerre Relais », commun à tous les joueurs, créé en rejoignant la guerre. Datagrammes de type `0xFF53`, dans la plage que MeshCore réserve aux essais.
+- **Serveur** : une radio reliée à l'arbitre. Les téléphones ne calculent rien d'officiel : ils envoient des demandes et affichent ce qu'ils reçoivent.
+- **Inscription** (156 octets au plus) : la radio du joueur la signe avec sa clé Ed25519. Le serveur répond par le camp et la clé de ce camp.
+- **Chiffrement** : chaque message est chiffré et authentifié avec une clé propre au joueur, ou au camp. Les numéros déjà vus sont refusés.
+- **Tailles** : un ordre fait 13 octets, la vue d'un tour une trentaine à une quarantaine.
+- **Pertes** : le serveur confirme les ordres quand il attend encore d'autres joueurs. Un téléphone sans nouvelles redemande, de plus en plus rarement. Un allié peut renvoyer le tour qu'un autre a raté.
+- **Temps d'antenne** : le serveur s'arrête d'émettre avant 9 % d'une heure, pour rester sous la limite de 10 %. Les tours s'espacent alors.
