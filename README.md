@@ -158,6 +158,22 @@ Ces codes sont ceux en usage dans la communauté. Demande autour de toi lequel c
 
 Les règles complètes sont dans l'application, bouton **Règles**.
 
+## Réglages conseillés
+
+Deux réglages de ta radio allègent le réseau, pour toi et pour les autres. Le jeu ne les change jamais à ta place, car ils servent aussi à tes autres messages MeshCore.
+
+**La plus petite région utile.** Prends celle qui contient tous les joueurs, pas plus grand.
+
+- Donjon entre voisins : un code de département peut suffire, par exemple `#fr-92`. Les répéteurs du coin doivent le connaître, sinon ils ne relaient rien : demande à ta communauté.
+- Guerre : garde ta région entière, par exemple `#fr-idf`, pour atteindre le serveur.
+
+**CR5, si ta radio capte bien.** Le CR (*coding rate*) est la part de secours ajoutée à chaque message.
+
+- En CR5, tes messages durent environ un quart à un tiers de moins qu'en CR8.
+- En CR8, ils résistent mieux aux parasites. Si tu captes mal ou si des messages se perdent, reste en CR8.
+- Tu peux changer le CR seul, les autres radios te comprendront toujours. Ne touche ni à la fréquence, ni à la bande passante, ni au SF.
+- Le gain porte sur ce que ta radio envoie. Les répéteurs gardent leur propre réglage.
+
 ## Essayer sans radio
 
 - **Donjon** : touche **Jouer seul**, des compagnons automatiques complètent l'équipe.
