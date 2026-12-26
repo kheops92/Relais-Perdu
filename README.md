@@ -164,7 +164,7 @@ Deux réglages de ta radio allègent le réseau, pour toi et pour les autres. Le
 
 **La plus petite région utile.** Prends celle qui contient tous les joueurs, pas plus grand.
 
-- Donjon entre voisins : un code de département peut suffire, par exemple `#fr-92`. Les répéteurs du coin doivent le connaître, sinon ils ne relaient rien : demande à ta communauté.
+- Donjon entre voisins : un code plus petit peut suffire, si ta communauté en utilise un. Les répéteurs du coin doivent le connaître, sinon ils ne relaient rien.
 - Guerre : garde ta région entière, par exemple `#fr-idf`, pour atteindre le serveur.
 
 **CR5, si ta radio capte bien.** Le CR (*coding rate*) est la part de secours ajoutée à chaque message.
