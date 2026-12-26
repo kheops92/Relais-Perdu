@@ -84,6 +84,26 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 
 **Les joueurs doivent avoir des versions compatibles.** Le plus simple est que tout le monde installe la dernière. Sinon, le jeu refuse l'entrée et indique qui doit se mettre à jour. Dans le donjon, la 3.0.0 ne joue pas avec la 2.9 ni avec les versions précédentes : **tout le monde doit mettre à jour**. Tes héros, tes objets et ta progression sont conservés.
 
+### Vérifier que ton APK est le bon
+
+Relais Perdu parle à ta radio. Une copie modifiée par quelqu'un d'autre pourrait lui faire du tort : **installe seulement l'APK de cette page**, jamais un fichier reçu ailleurs.
+
+Empreinte SHA-256 de `Relais.Perdu.v3.0.0.apk` :
+
+```
+8d93e9783fa9ecf4af2b2dbd04045fe2478fab303d0a28836b8a3e7f143e365c
+```
+
+Toutes les versions officielles sont signées avec le même certificat, dont voici l'empreinte SHA-256 :
+
+```
+550d0d4e9d3a0ef8f1448d0558ec5a226d7054f7bf70b0e0a5676780f2a6f0bc
+```
+
+Pour comparer l'empreinte du fichier : `certutil -hashfile Relais.Perdu.v3.0.0.apk SHA256` sous Windows, ou `sha256sum Relais.Perdu.v3.0.0.apk` sous Linux. Si Android refuse une mise à jour parce que la signature est différente, n'installe pas le fichier.
+
+Pense aussi au code Bluetooth de ta radio : s'il est resté sur `123456`, change-le dans l'application MeshCore.
+
 ## Entrer dans la guerre
 
 1. Écris ton nom et relie ta radio avec **Choisir**.
