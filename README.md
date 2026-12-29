@@ -5,7 +5,7 @@
 **Un jeu Android qui se joue par radio, sur le réseau [MeshCore](https://github.com/meshcore-dev/MeshCore). Sans internet, sans carte SIM.**
 
 - **Le donjon** : une descente coopérative de 2 à 4 joueurs.
-- **La Guerre des Relais Perdus** : deux camps, une carte du monde, une guerre permanente. *Nouveau dans la 3.0*
+- **La Guerre des Relais Perdus** : deux camps, une carte du monde, une guerre permanente. *Nouveau dans la 3.1 : ta base et ta maison*
 
 Application Android créée par **Kheops92**.
 
@@ -26,7 +26,21 @@ Les **Silencers** éteignent les relais du monde entier. Les **Mesh Guardians** 
 - **18 lieux** inspirés de vrais endroits, avec leur météo, leur heure et leur musique.
 - **6 classes et 10 niveaux**, à part de ton héros du donjon.
 - **Notifications** : ton téléphone te prévient quand un combat t'attend.
+- **Une base par camp, une maison par joueur** : achète un terrain, choisis ta façade et aménage l'intérieur.
 - **Entraînement et balade** sans radio, pour essayer tout de suite.
+
+### Ta base et ta maison
+
+*Nouveau dans la 3.1*
+
+| La base des Mesh Guardians | Aménager | Chez toi |
+|---|---|---|
+| ![Une base](documentation/captures/guerre-base.png) | ![Aménager sa maison](documentation/captures/guerre-amenager.png) | ![L'intérieur d'une maison](documentation/captures/guerre-maison.png) |
+
+- Entre dans la base de ton camp et promène-toi. Elle a **16 terrains**.
+- Ta maison est **gratuite pour l'instant** : 12 façades et 6 couleurs au choix.
+- Pose jusqu'à **60 objets**, tourne-les et place-les au plus fin : meubles, objets des 18 lieux, statues de créatures et de héros, robots.
+- Ton camp peut venir te voir. Rien ne passe par la radio tant que tu n'enregistres pas, et tout l'intérieur tient dans **un seul message**.
 
 | 6 capitales | 6 villages | 6 forêts |
 |---|---|---|
@@ -38,25 +52,35 @@ Les règles complètes sont dans [La Guerre des Relais Perdus](documentation/GUE
 
 Le réseau s'est tu. Descendez à plusieurs dans les profondeurs, rallumez les balises et affrontez ce qui garde les relais.
 
-| Accueil | Salle d'attente | Choix du monde | Les antennes à rallumer |
+| Accueil | Donjon multi | Choix du monde | Les antennes à rallumer |
 |---|---|---|---|
-| ![Accueil](documentation/captures/accueil.png) | ![Salle d'attente](documentation/captures/salle-attente.png) | ![Mondes](documentation/captures/mondes.png) | ![Antennes](documentation/captures/antennes.png) |
+| ![Accueil](documentation/captures/accueil.png) | ![Donjon multi](documentation/captures/donjon-multi.png) | ![Mondes](documentation/captures/mondes.png) | ![Antennes](documentation/captures/antennes.png) |
 
 | Boss du Mexique | Boss du Japon | Boss d'Égypte | Dans le noir |
 |---|---|---|---|
 | ![Boss du Mexique](documentation/captures/boss-mexique.png) | ![Boss du Japon](documentation/captures/boss-japon.png) | ![Boss d'Égypte](documentation/captures/boss-egypte.png) | ![Dans le noir](documentation/captures/noir.png) |
 
+| Les carrières de Paris | Un tombeau égyptien | Les tunnels du volcan |
+|---|---|---|
+| ![Paris](documentation/captures/donjon-paris.png) | ![Égypte](documentation/captures/donjon-egypte.png) | ![Islande](documentation/captures/donjon-islande.png) |
+
+### Des héros vus de tous les côtés
+
+*Nouveau dans la 3.1.* Les héros, les monstres et les robots regardent là où ils marchent, puis font face à leur cible.
+
+![Les 6 héros de face, de côté, de dos et en marche](documentation/captures/heros-cotes.png)
+
 ### Le donjon en bref
 
 - **5 mondes** : catacombes de Paris, Vallée des Rois, sanctuaire de Kyoto, volcan Hekla, cenotes du Yucatán. Chacun a 3 niveaux, 3 mini-boss et un boss final.
-- **Salle d'attente** : vois les joueurs à portée de radio et leur région, rejoins une partie ouverte ou invite quelqu'un.
+- **Donjon multi** : vois les joueurs à portée de radio et leur région, rejoins une partie ouverte ou invite quelqu'un.
 - **40 créatures**, chacune avec sa voix et ses attaques, et **6 héros** : Garde, Rôdeuse, Mage, Soigneuse, Berserker, Voleur.
 - **Tours simultanés** : tout le monde choisit son action en même temps, ce qui convient bien à la lenteur de la radio.
 - **Un personnage dans chaque repaire de boss** : foudre, fumée, bourrasque, eau bouillante ou balle qui rebondit, pour tout le monde sans distinction.
 - **Une musique par monde**, réglable à part des bruitages.
 - **Progression** : ton héros gagne des niveaux et garde des objets d'une partie à l'autre, sur ton téléphone.
 - **Objets rares** à durée limitée, niveaux plongés dans le noir.
-- **3 difficultés**, avec des monstres qui suivent le niveau moyen de l'équipe.
+- **3 difficultés**, avec des monstres qui suivent le niveau moyen de l'équipe. En simulation, une équipe gagne environ 80 % des parties en Facile, 69 % en Normale et 40 % en Difficile.
 - **Atelier de niveaux** : dessine ton propre niveau au doigt, puis envoie-le à un autre joueur par radio ou avec un code.
 - **Compagnons automatiques** pour compléter une équipe, et **mode solo** sans radio.
 
@@ -72,7 +96,7 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 - Une radio LoRa par joueur, avec le firmware **MeshCore Companion Bluetooth**.
 - Des radios réglées sur **la même fréquence et les mêmes paramètres**, à portée les unes des autres ou reliées par des répéteurs.
 - De préférence une **région** réglée sur chaque radio, par exemple `#fr-idf` : voir [Régions radio](#régions-radio).
-- Trois emplacements de canal libres sur chaque radio : la partie, la salle d'attente et la guerre.
+- Trois emplacements de canal libres sur chaque radio : la partie, le Donjon multi et la guerre.
 - Pour la guerre, un firmware MeshCore récent, qui sait envoyer des données sur un canal. Le jeu te prévient si le tien est trop ancien.
 - Environ **25 Mo** de place : voir [Pourquoi 25 Mo ?](#pourquoi-25-mo-)
 
@@ -82,16 +106,16 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 2. Ouvre-le sur ton téléphone et autorise l'installation si Android le demande.
 3. Au premier lancement, accepte l'accès au Bluetooth.
 
-**Les joueurs doivent avoir des versions compatibles.** Le plus simple est que tout le monde installe la dernière. Sinon, le jeu refuse l'entrée et indique qui doit se mettre à jour. Dans le donjon, la 3.0.0 ne joue pas avec la 2.9 ni avec les versions précédentes : **tout le monde doit mettre à jour**. Tes héros, tes objets et ta progression sont conservés.
+**Les joueurs doivent avoir des versions compatibles.** Le plus simple est que tout le monde installe la dernière. Sinon, le jeu refuse l'entrée et indique qui doit se mettre à jour. La 3.1.0 ne joue pas avec la 3.0.0 ni avec les versions précédentes, dans le donjon comme dans la guerre : **tout le monde doit mettre à jour**. Installe-la par-dessus l'ancienne : tes héros, tes objets et ta progression sont conservés.
 
 ### Vérifier que ton APK est le bon
 
 Relais Perdu parle à ta radio. Une copie modifiée par quelqu'un d'autre pourrait lui faire du tort : **installe seulement l'APK de cette page**, jamais un fichier reçu ailleurs.
 
-Empreinte SHA-256 de `Relais.Perdu.v3.0.0.apk` :
+Empreinte SHA-256 de `Relais.Perdu.v3.1.0.apk` :
 
 ```
-8d93e9783fa9ecf4af2b2dbd04045fe2478fab303d0a28836b8a3e7f143e365c
+5cbe3a5250a8c770d96b5495b2d34ab1ad85c6d7ff1536d9ca7ce3b6223513f1
 ```
 
 Toutes les versions officielles sont signées avec le même certificat, dont voici l'empreinte SHA-256 :
@@ -100,7 +124,7 @@ Toutes les versions officielles sont signées avec le même certificat, dont voi
 550d0d4e9d3a0ef8f1448d0558ec5a226d7054f7bf70b0e0a5676780f2a6f0bc
 ```
 
-Pour comparer l'empreinte du fichier : `certutil -hashfile Relais.Perdu.v3.0.0.apk SHA256` sous Windows, ou `sha256sum Relais.Perdu.v3.0.0.apk` sous Linux. Si Android refuse une mise à jour parce que la signature est différente, n'installe pas le fichier.
+Pour comparer l'empreinte du fichier : `certutil -hashfile Relais.Perdu.v3.1.0.apk SHA256` sous Windows, ou `sha256sum Relais.Perdu.v3.1.0.apk` sous Linux. Si Android refuse une mise à jour parce que la signature est différente, n'installe pas le fichier.
 
 Pense aussi au code Bluetooth de ta radio : s'il est resté sur `123456`, change-le dans l'application MeshCore.
 
@@ -118,7 +142,7 @@ La guerre a besoin d'un arbitre : un serveur relié au réseau MeshCore, tenu pa
 
 1. Écris ton nom, choisis ton héros, puis relie ta radio avec **Choisir**.
 2. **Avec des amis** : un joueur touche **Créer une partie** et donne le code à 5 caractères. Les autres touchent **Rejoindre** et entrent ce code.
-3. **Pour trouver des joueurs** : touche **Salle d'attente**. Rejoins une partie ouverte, ou ouvre la tienne et invite les joueurs présents. Ton nom, ton héros et ton niveau y sont visibles par tous ceux qui ont le jeu.
+3. **Pour trouver des joueurs** : touche **Donjon multi**. Rejoins une partie ouverte, ou ouvre la tienne et invite les joueurs présents. Ton nom, ton héros et ton niveau y sont visibles par tous ceux qui ont le jeu.
 4. Le chef de partie choisit le monde et la difficulté, puis touche **Commencer la descente**.
 
 ## Avec l'application MeshCore
@@ -191,7 +215,7 @@ Tous les détails sont dans [Le protocole radio](documentation/PROTOCOLE.md). Po
 
 ## Pourquoi 25 Mo ?
 
-La 2.9.1 pesait 0,3 Mo. La 3.0.0 en pèse 25. Presque tout vient de la musique de la guerre :
+La 2.9.1 pesait 0,3 Mo. Depuis la 3.0.0, le jeu en pèse 25. Presque tout vient de la musique de la guerre :
 
 | Contenu | Taille |
 |---|---|
@@ -209,7 +233,7 @@ Ces 25 Mo restent sur ton téléphone : **ils ne passent jamais par la radio**.
 
 ## Limites connues
 
-- **La guerre est toute neuve.** Elle a été testée avec des radios simulées, des messages perdus et des coupures. Les essais sur de vraies radios commencent : attends-toi à des ajustements.
+- **La guerre est encore jeune.** Les nouveautés de la 3.1.0, dont la base et les maisons, ont été testées avec des radios simulées, des messages perdus et des coupures. Attends-toi à des ajustements sur de vraies radios.
 - **Un combat de la guerre sollicite le réseau** : plusieurs centaines de messages par heure en simulation, malgré les chemins radio. Elle démarre donc avec peu de joueurs à la fois.
 - Des parties de donjon à 2 et 3 joueurs ont été jouées sur de vraies radios avec la version 2.4.5. Les nouveautés depuis, dont l'atelier de niveaux et les chemins radio, ont surtout été testées par simulation. Tes retours sont les bienvenus.
 - Avec une très mauvaise liaison, le salon peut mettre plus d'une minute à se mettre à jour.

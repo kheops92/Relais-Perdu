@@ -44,6 +44,19 @@ Si tu perds, ton soldat se repose **4 heures**.
 - 6 classes : Garde, Rôdeuse, Mage, Soigneuse, Berserker et Voleur. Tu peux en changer à chaque combat.
 - 10 niveaux, communs aux 6 classes. Ils repartent à 1 à chaque nouvelle guerre.
 
+## Ta base et ta maison
+
+| La base | Aménager | Chez toi |
+|---|---|---|
+| ![Une base](captures/guerre-base.png) | ![Aménager sa maison](captures/guerre-amenager.png) | ![L'intérieur d'une maison](captures/guerre-maison.png) |
+
+- **Entrer** : sur la carte, touche la base de ton camp, puis **Entrer dans la base**. Touche un endroit pour y aller.
+- **Acheter** : 16 terrains par base, une maison par joueur. C'est gratuit pour l'instant. Choisis une façade parmi 12 et une couleur parmi 6 ; tu peux en changer plus tard.
+- **Aménager** : jusqu'à 60 objets, 6 sols et 6 murs. Touche un objet posé pour le tourner, le déplacer avec les flèches, le copier ou le retirer. Les petits objets tiennent sur les tables et quelques autres meubles.
+- **Enregistrer** : tes changements restent sur ton téléphone. Ton camp ne les voit qu'après **Enregistrer sur le serveur**.
+- **Visiter** : tout ton camp peut entrer chez toi, et toi chez les autres.
+- Ta maison reste à toi d'une guerre à l'autre. Si tu changes de camp, elle déménage avec toi.
+
 ## Les 18 lieux
 
 ![Capitales](captures/lieux-capitales.png)

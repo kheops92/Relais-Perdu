@@ -1,5 +1,29 @@
 # Versions
 
+## 3.1.0
+**Tout le monde doit mettre à jour** : la 3.1.0 ne joue pas avec les versions précédentes, dans le donjon comme dans la guerre. Tes héros et ta progression sont conservés.
+
+**La Guerre des Relais Perdus**
+- Les deux bases se visitent. Chacune a 16 terrains à vendre, gratuits pour l'instant.
+- Ta maison : 12 façades, 6 couleurs, et un intérieur à aménager avec 60 objets au plus, à tourner et à placer au plus fin. Ton camp peut venir la voir, et elle reste à toi d'une guerre à l'autre.
+- Les 18 lieux sont plus vivants : les voitures roulent du bon côté, les étals et les bancs se tournent vers la rue.
+- Après un vote, « Tes capitales » se met à jour dès la réponse du serveur, et le jeu te dit pour qui ton vote compte.
+- Alerte si ta radio a perdu sa région, avec un bouton pour la remettre.
+
+**Le donjon**
+- Les héros ont les dessins détaillés de la guerre, vus de face, de côté et de dos. Héros, monstres et robots regardent où ils marchent, puis leur cible.
+- Des objets de décor dans les salles, différents dans chaque monde. Ils ne bloquent rien et ne cachent jamais un danger.
+- Difficulté revue pour chaque monde et chaque taille d'équipe. En simulation : environ 80 % de parties gagnées en Facile, 69 % en Normale, 40 % en Difficile.
+- « Salle d'attente » s'appelle maintenant « Donjon multi ».
+- Des scènes animées pendant les attentes, et un sablier sur les héros dont on attend l'ordre.
+- Les scènes des personnages de boss (fumée, bourrasque, eau bouillante) vont jusqu'au bout.
+
+**Radio et sécurité**
+- Guerre : le serveur apprend par où joindre chaque joueur, au lieu de passer par tous les répéteurs.
+- Guerre : une action sans réponse repart plus vite quand le serveur est joint en direct.
+- Seul le serveur peut écrire une carte, un tour ou une fin de combat, et l'application refuse d'envoyer à ta radio toute commande inutile au jeu.
+- Réglages conseillés pour la radio, à côté du bouton « Choisir ».
+
 ## 3.0.0
 **La Guerre des Relais Perdus**
 - Un nouveau mode dans la même application : deux camps, les Silencers et les Mesh Guardians, se disputent 16 zones dans une guerre permanente par radio. Le premier camp à en tenir 15 gagne.

@@ -17,7 +17,7 @@ Le donjon n'a pas de serveur. Le moteur du jeu est déterministe et n'utilise qu
 
 ## Paquets
 
-Premier octet : type dans les 4 bits bas, version des règles (15, modulo 16) dans les 4 bits hauts. Les nombres sur plusieurs octets commencent par l'octet de poids faible.
+Premier octet : type dans les 4 bits bas, version des règles (16, modulo 16) dans les 4 bits hauts. Les nombres sur plusieurs octets commencent par l'octet de poids faible.
 
 | Type | Nom | Rôle |
 |---|---|---|
@@ -61,9 +61,9 @@ Chaque paquet reprend **tous les ordres connus**, pas seulement ceux de l'expéd
 
 Deux jeux qui n'ont pas les mêmes règles ne calculeraient pas la même partie. Chaque version des règles a donc un numéro, présent dans tous les paquets. HELLO et LOBBY portent aussi la version du jeu, et gardent la même forme d'une version à l'autre : chaque joueur peut ainsi savoir qui doit se mettre à jour. Les mises à jour qui ne touchent ni aux règles ni aux paquets restent compatibles entre elles.
 
-## Salle d'attente
+## Donjon multi (la salle d'attente)
 
-- Elle utilise un second canal, « RelaisPerdu Salle », commun à tous les joueurs. L'application le crée en entrant et l'efface en sortant.
+- Il utilise un second canal, « RelaisPerdu Salle », commun à tous les joueurs. L'application le crée en entrant et l'efface en sortant.
 - Chaque joueur y annonce son nom, son héros, son niveau, sa version, sa région radio et, s'il le veut, sa partie ouverte. La région est ajoutée en fin de paquet, sur 14 octets au plus : la 2.9.0 l'ignore.
 - Pour ménager la radio : une annonce toutes les 4 minutes environ (2 minutes 30 pour une partie ouverte), plus espacée quand il y a du monde. Quand un joueur arrive, un seul des présents lui envoie la liste pour tous. Elle indique le nombre de joueurs : s'il en manque, le nouveau venu la redemande, 4 fois au plus.
 - Une invitation est répétée jusqu'à 3 fois tant que le téléphone invité n'a pas confirmé sa réception.
@@ -97,4 +97,6 @@ Deux jeux qui n'ont pas les mêmes règles ne calculeraient pas la même partie.
 - **Chiffrement** : chaque message est chiffré et authentifié avec une clé propre au joueur, ou au camp. Les numéros déjà vus sont refusés.
 - **Tailles** : un ordre fait 13 octets, la vue d'un tour une trentaine à une quarantaine.
 - **Pertes** : le serveur confirme les ordres quand il attend encore d'autres joueurs. Un téléphone sans nouvelles redemande, de plus en plus rarement. Un allié peut renvoyer le tour qu'un autre a raté.
+- **Maisons** : un achat ou une façade tient dans un message très court. Un intérieur complet, 60 objets avec leur place et leur côté, tient dans un seul message de 150 octets au plus. Il ne part que si un joueur l'enregistre ou entre dans la maison, et pas du tout si le visiteur a déjà la dernière version. Ces messages passent après les combats et la carte.
+- **Réponses** : le serveur apprend par quels répéteurs joindre chaque joueur. Si une action reste sans réponse, le téléphone la renvoie après 10 secondes quand le serveur est joint en direct, 25 sinon.
 - **Temps d'antenne** : le serveur s'arrête d'émettre avant 9 % d'une heure, pour rester sous la limite de 10 %. Les tours s'espacent alors.
