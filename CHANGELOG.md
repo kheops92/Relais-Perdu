@@ -17,8 +17,9 @@
 - 65 nouveaux meubles pour ta maison, rangés par pièce, et des décors des donjons. Un joueur resté en 3.1.0 ne peut pas entrer dans une maison qui en contient.
 - Un combat contre un vrai joueur commence au bout de 5 minutes au plus, au lieu de 15.
 
-**Rapports**
-- Le rapport envoyé à Kheops92 dit mieux ce qui a été demandé et ce qui a échoué. Merci à ceux qui ont envoyé les leurs !
+**Rapports et remerciements**
+- Le rapport que tu peux envoyer depuis le jeu est plus précis : il montre ce que tu as demandé, ce qui est arrivé et ce qui s'est perdu en route.
+- **Un grand merci à Éric et à Boutil !** Leurs parties et leurs rapports ont permis de trouver et de corriger les problèmes de radio de cette version.
 
 ## 3.1.0
 **Tout le monde doit mettre à jour** : la 3.1.0 ne joue pas avec les versions précédentes, dans le donjon comme dans la guerre. Tes héros et ta progression sont conservés.
