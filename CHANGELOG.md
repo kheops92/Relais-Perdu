@@ -1,5 +1,25 @@
 # Versions
 
+## 3.1.1
+**Mise à jour importante si tu as la 3.1.0.** Elle répare les parties par radio. Elle joue avec la 3.1.0. Tes héros et ta progression sont conservés.
+
+**Corrections**
+- **Donjon multi et parties par radio** : avec la 3.1.0, le jeu n'arrivait plus à créer son canal et répondait « La radio est trop occupée ». C'est réparé, et tes propres canaux restent protégés.
+- **Guerre** : rejoindre la guerre pouvait prendre plusieurs minutes, pour la même raison.
+- **Guerre, joueurs loin du serveur** : un joueur compté absent ne pouvait plus revenir dans son combat. Le serveur l'attend maintenant dès qu'il donne un ordre, même en retard.
+
+**Radio**
+- Au-delà de 2 répéteurs, les messages passent partout au lieu de suivre un chemin choisi. Sur de vraies radios, presque tous se perdaient.
+- Guerre : le jeu et le serveur attendent que les répéteurs aient fini de parler avant d'émettre. Un message que personne ne répète est renvoyé.
+- Guerre : le téléphone apprend le temps de réponse du serveur et répète plus vite quand il est rapide.
+
+**La Guerre des Relais Perdus**
+- 65 nouveaux meubles pour ta maison, rangés par pièce, et des décors des donjons. Un joueur resté en 3.1.0 ne peut pas entrer dans une maison qui en contient.
+- Un combat contre un vrai joueur commence au bout de 5 minutes au plus, au lieu de 15.
+
+**Rapports**
+- Le rapport envoyé à Kheops92 dit mieux ce qui a été demandé et ce qui a échoué. Merci à ceux qui ont envoyé les leurs !
+
 ## 3.1.0
 **Tout le monde doit mettre à jour** : la 3.1.0 ne joue pas avec les versions précédentes, dans le donjon comme dans la guerre. Tes héros et ta progression sont conservés.
 

@@ -19,7 +19,7 @@ Ce mode est à part du donjon : ton soldat, ses niveaux et ses combats n'ont auc
 
 1. Touche une zone voisine d'une des tiennes et bats les bots qui la gardent.
 2. Ton attaque est annoncée à tout le monde pendant **24 heures**.
-3. Si un ennemi vient, vous vous battez pour de vrai : 2 joueurs au plus par camp, complétés par des bots, à 4 contre 4. Le combat commence quand tout le monde est prêt, ou au bout de 15 minutes.
+3. Si un ennemi vient, vous vous battez pour de vrai : 2 joueurs au plus par camp, complétés par des bots, à 4 contre 4. Le combat commence quand tout le monde est prêt, ou au bout de 5 minutes.
 4. Si personne ne vient, une zone neutre est à toi, et une zone ennemie redevient neutre.
 
 Si tu perds, ton soldat se repose **4 heures**.
@@ -31,7 +31,7 @@ Si tu perds, ton soldat se repose **4 heures**.
 - Pour toucher un objectif, mets-toi à côté. Si tu prends un coup pendant ce tour, tu rates.
 - Quand tu tombes, tu reviens quelques tours plus tard. Plus le combat dure, plus c'est long.
 - Tu vois à 5 cases. Les arbres te cachent, les lampadaires allumés te montrent de loin.
-- Tu as environ 90 secondes par tour. Après deux tours manqués, un bot joue à ta place, mais tu peux revenir quand tu veux.
+- Tu as environ 90 secondes par tour. Après deux tours manqués, un bot joue à ta place, mais tu reviens dès que tu donnes un ordre.
 
 ## Les ondes et les capitales
 
@@ -52,10 +52,12 @@ Si tu perds, ton soldat se repose **4 heures**.
 
 - **Entrer** : sur la carte, touche la base de ton camp, puis **Entrer dans la base**. Touche un endroit pour y aller.
 - **Acheter** : 16 terrains par base, une maison par joueur. C'est gratuit pour l'instant. Choisis une façade parmi 12 et une couleur parmi 6 ; tu peux en changer plus tard.
-- **Aménager** : jusqu'à 60 objets, 6 sols et 6 murs. Touche un objet posé pour le tourner, le déplacer avec les flèches, le copier ou le retirer. Les petits objets tiennent sur les tables et quelques autres meubles.
+- **Aménager** : jusqu'à 60 objets, 6 sols et 6 murs. Les meubles sont rangés par pièce : salon, cuisine, chambre, salle de bain, bureau, jeux, jardin, tapis et murs. Touche un objet posé pour le tourner, le déplacer avec les flèches, le copier ou le retirer. Les petits objets tiennent sur les tables et quelques autres meubles.
 - **Enregistrer** : tes changements restent sur ton téléphone. Ton camp ne les voit qu'après **Enregistrer sur le serveur**.
 - **Visiter** : tout ton camp peut entrer chez toi, et toi chez les autres.
 - Ta maison reste à toi d'une guerre à l'autre. Si tu changes de camp, elle déménage avec toi.
+
+![Les nouveaux meubles](captures/guerre-meubles.png)
 
 ## Les 18 lieux
 

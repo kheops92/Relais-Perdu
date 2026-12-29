@@ -79,9 +79,11 @@ Deux jeux qui n'ont pas les mêmes règles ne calculeraient pas la même partie.
 ## Chemins
 
 - Une diffusion est répétée par tous les répéteurs du secteur. En écoutant les copies de ses propres messages et de ceux des autres (trames `0x88` de la radio), le jeu apprend par quels répéteurs on se joint.
-- Un message qui peut suivre un chemin connu part avec la liste de ses répéteurs, si cela coûte moins cher qu'une diffusion. Sinon, il est diffusé.
+- Un message qui peut suivre un chemin connu part avec la liste de ses répéteurs, si le chemin compte 2 répéteurs au plus et coûte moins cher qu'une diffusion. Sinon, il est diffusé. La limite vient de vraies parties : par 3 répéteurs choisis ou plus, 6 messages sur 55 sont arrivés ; en diffusant, 10 sur 15 pour l'un de ces joueurs.
 - **Donjon** : sans réponse, on essaie un autre chemin, puis on diffuse.
 - **Guerre** : le chemin habituel ne change pas tant qu'il marche. Un message perdu repart par un chemin qui évite les mêmes répéteurs. Au troisième échec de suite, il est diffusé, et trois échecs de suite du chemin habituel le font changer.
+
+Mesures faites avant cette limite, avec des chemins de toutes longueurs :
 
 | Moyenne de 40 combats simulés, 66 répéteurs | Diffusion | Chemins |
 |---|---|---|
@@ -97,6 +99,7 @@ Deux jeux qui n'ont pas les mêmes règles ne calculeraient pas la même partie.
 - **Chiffrement** : chaque message est chiffré et authentifié avec une clé propre au joueur, ou au camp. Les numéros déjà vus sont refusés.
 - **Tailles** : un ordre fait 13 octets, la vue d'un tour une trentaine à une quarantaine.
 - **Pertes** : le serveur confirme les ordres quand il attend encore d'autres joueurs. Un téléphone sans nouvelles redemande, de plus en plus rarement. Un allié peut renvoyer le tour qu'un autre a raté.
-- **Maisons** : un achat ou une façade tient dans un message très court. Un intérieur complet, 60 objets avec leur place et leur côté, tient dans un seul message de 150 octets au plus. Il ne part que si un joueur l'enregistre ou entre dans la maison, et pas du tout si le visiteur a déjà la dernière version. Ces messages passent après les combats et la carte.
-- **Réponses** : le serveur apprend par quels répéteurs joindre chaque joueur. Si une action reste sans réponse, le téléphone la renvoie après 10 secondes quand le serveur est joint en direct, 25 sinon.
+- **Maisons** : un achat ou une façade tient dans un message très court. Un intérieur complet, 60 objets avec leur place et leur côté, tient dans un seul message de 158 octets au plus. Il ne part que si un joueur l'enregistre ou entre dans la maison, et pas du tout si le visiteur a déjà la dernière version. Ces messages passent après les combats et la carte.
+- **Réponses** : le serveur apprend par quels répéteurs joindre chaque joueur. Si une action reste sans réponse, le téléphone la renvoie après 10 secondes quand le serveur est joint en direct, 12 à 25 sinon, selon le temps de réponse mesuré.
+- **Écouter avant de parler** : une diffusion attend que les répéteurs se taisent depuis environ 3 secondes, 8 secondes au plus. Si aucune copie n'est entendue 5 secondes après, elle est renvoyée. En direct avec le serveur, rien n'attend.
 - **Temps d'antenne** : le serveur s'arrête d'émettre avant 9 % d'une heure, pour rester sous la limite de 10 %. Les tours s'espacent alors.

@@ -40,13 +40,18 @@ Les **Silencers** éteignent les relais du monde entier. Les **Mesh Guardians** 
 - Entre dans la base de ton camp et promène-toi. Elle a **16 terrains**.
 - Ta maison est **gratuite pour l'instant** : 12 façades et 6 couleurs au choix.
 - Pose jusqu'à **60 objets**, tourne-les et place-les au plus fin : meubles, objets des 18 lieux, statues de créatures et de héros, robots.
+- *Nouveau dans la 3.1.1* : **65 meubles** rangés par pièce, et des décors des donjons.
 - Ton camp peut venir te voir. Rien ne passe par la radio tant que tu n'enregistres pas, et tout l'intérieur tient dans **un seul message**.
+
+![Les nouveaux meubles](documentation/captures/guerre-meubles.png)
 
 | 6 capitales | 6 villages | 6 forêts |
 |---|---|---|
 | ![Capitales](documentation/captures/lieux-capitales.png) | ![Villages](documentation/captures/lieux-villages.png) | ![Forêts](documentation/captures/lieux-forets.png) |
 
 Les règles complètes sont dans [La Guerre des Relais Perdus](documentation/GUERRE.md).
+
+> **Le jeu cache des secrets.** À toi de les trouver.
 
 ## Le donjon
 
@@ -106,16 +111,16 @@ La liste complète est dans [Héros, mondes et objets](documentation/BESTIAIRE.m
 2. Ouvre-le sur ton téléphone et autorise l'installation si Android le demande.
 3. Au premier lancement, accepte l'accès au Bluetooth.
 
-**Les joueurs doivent avoir des versions compatibles.** Le plus simple est que tout le monde installe la dernière. Sinon, le jeu refuse l'entrée et indique qui doit se mettre à jour. La 3.1.0 ne joue pas avec la 3.0.0 ni avec les versions précédentes, dans le donjon comme dans la guerre : **tout le monde doit mettre à jour**. Installe-la par-dessus l'ancienne : tes héros, tes objets et ta progression sont conservés.
+**Les joueurs doivent avoir des versions compatibles.** Le plus simple est que tout le monde installe la dernière. Sinon, le jeu refuse l'entrée et indique qui doit se mettre à jour. **Si tu as la 3.1.0, installe la 3.1.1** : elle répare le Donjon multi et les parties par radio. Les versions d'avant la 3.1.0 ne jouent pas avec elle. Installe-la par-dessus l'ancienne : tes héros, tes objets et ta progression sont conservés.
 
 ### Vérifier que ton APK est le bon
 
 Relais Perdu parle à ta radio. Une copie modifiée par quelqu'un d'autre pourrait lui faire du tort : **installe seulement l'APK de cette page**, jamais un fichier reçu ailleurs.
 
-Empreinte SHA-256 de `Relais.Perdu.v3.1.0.apk` :
+Empreinte SHA-256 de `Relais.Perdu.v3.1.1.apk` :
 
 ```
-5cbe3a5250a8c770d96b5495b2d34ab1ad85c6d7ff1536d9ca7ce3b6223513f1
+41de2cfb3485451c4e02fdeb11463c715d38bfaf567898872fb840779e328018
 ```
 
 Toutes les versions officielles sont signées avec le même certificat, dont voici l'empreinte SHA-256 :
@@ -124,7 +129,7 @@ Toutes les versions officielles sont signées avec le même certificat, dont voi
 550d0d4e9d3a0ef8f1448d0558ec5a226d7054f7bf70b0e0a5676780f2a6f0bc
 ```
 
-Pour comparer l'empreinte du fichier : `certutil -hashfile Relais.Perdu.v3.1.0.apk SHA256` sous Windows, ou `sha256sum Relais.Perdu.v3.1.0.apk` sous Linux. Si Android refuse une mise à jour parce que la signature est différente, n'installe pas le fichier.
+Pour comparer l'empreinte du fichier : `certutil -hashfile Relais.Perdu.v3.1.1.apk SHA256` sous Windows, ou `sha256sum Relais.Perdu.v3.1.1.apk` sous Linux. Si Android refuse une mise à jour parce que la signature est différente, n'installe pas le fichier.
 
 Pense aussi au code Bluetooth de ta radio : s'il est resté sur `123456`, change-le dans l'application MeshCore.
 
@@ -209,7 +214,7 @@ Deux réglages de ta radio allègent le réseau, pour toi et pour les autres. Le
 
 **La guerre a un serveur**, qui sert d'arbitre. Il calcule les combats et n'envoie à chaque camp que ce que ses héros peuvent voir. Un ordre tient dans 13 octets chiffrés.
 
-**Les chemins radio** ménagent le réseau. D'habitude, ce type de message est répété par tous les répéteurs qui l'entendent. Le jeu écoute par où passent les messages, choisit un bon chemin et n'emploie plus que ces répéteurs-là. Si un message se perd, il essaie un chemin de secours, puis repasse partout. En simulation sur 66 répéteurs de la région parisienne, un combat à 2 contre 2 demande **68 % de temps de radio en moins** par tour.
+**Les chemins radio** ménagent le réseau. D'habitude, ce type de message est répété par tous les répéteurs qui l'entendent. Le jeu écoute par où passent les messages, et quand un chemin de 1 ou 2 répéteurs suffit, il n'emploie que ceux-là. Au-delà, il passe partout : sur de vraies radios, les chemins plus longs perdaient presque tous les messages. Dans la guerre, le jeu attend aussi que les répéteurs aient fini de parler avant d'émettre.
 
 Tous les détails sont dans [Le protocole radio](documentation/PROTOCOLE.md). Pour l'historique : [Versions](CHANGELOG.md).
 
@@ -233,8 +238,8 @@ Ces 25 Mo restent sur ton téléphone : **ils ne passent jamais par la radio**.
 
 ## Limites connues
 
-- **La guerre est encore jeune.** Les nouveautés de la 3.1.0, dont la base et les maisons, ont été testées avec des radios simulées, des messages perdus et des coupures. Attends-toi à des ajustements sur de vraies radios.
-- **Un combat de la guerre sollicite le réseau** : plusieurs centaines de messages par heure en simulation, malgré les chemins radio. Elle démarre donc avec peu de joueurs à la fois.
+- **La guerre est encore jeune.** De vrais combats ont été joués par radio avec la 3.1.0, et leurs rapports ont servi à corriger la 3.1.1. Ces corrections ont été testées par simulation : attends-toi encore à des ajustements.
+- **Un combat de la guerre sollicite le réseau** : plusieurs centaines de messages par heure en simulation. Elle démarre donc avec peu de joueurs à la fois.
 - Des parties de donjon à 2 et 3 joueurs ont été jouées sur de vraies radios avec la version 2.4.5. Les nouveautés depuis, dont l'atelier de niveaux et les chemins radio, ont surtout été testées par simulation. Tes retours sont les bienvenus.
 - Avec une très mauvaise liaison, le salon peut mettre plus d'une minute à se mettre à jour.
 - Une partie occupe du temps d'antenne : évite les canaux chargés et respecte la réglementation radio de ton pays.
